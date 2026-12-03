@@ -1,4 +1,4 @@
-# Copyright 1999-2012 Gentoo Foundation
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 # $Header: $
 
@@ -23,4 +23,8 @@ src_install() {
 	# make install does not work because target directory does not exist
 	dobin mkcue
 	dodoc README
+}
+
+src_configure() {
+	CXXFLAGS="${CXXFLAGS} -std=c++11" econf
 }
